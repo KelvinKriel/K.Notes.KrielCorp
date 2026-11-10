@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Secrets (Supabase keys, API keys)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Old copy of the project
+frontend-old/
+
+# Python backend
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
