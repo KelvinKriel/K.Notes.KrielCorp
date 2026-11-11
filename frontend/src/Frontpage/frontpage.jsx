@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
-import "../SignUp/signup.jsx";
+import { useAuth } from "../Auth/authContext";
+import SignUp from "../SignUp/signup.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
@@ -17,20 +18,14 @@ function Frontpage() {
   // Hook results
   const navigate = useNavigate();
   const location = useLocation();
-
-  // TEMPORARY: replace with useAuth() once authContext exists
-  const user = {
-    username: SignUp.newUserName,
-    email: SignUp.newUserEmail,
-  };
-  const signOut = async () => {};
+  const { user, loading, signOut } = useAuth();
 
   // State
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   // Derived values
   const activeItem = NAV_ITEMS.find((i) => location.pathname.startsWith(i.path));
-  const displayName = user.username || user.email;
+  const displayName = user?.user_metadata?.name ?? user?.email;
 
   // Handlers
   const toggleSidebar = () => setSidebarOpen((open) => !open);
@@ -39,6 +34,20 @@ function Frontpage() {
     navigate("/signup");
   };
 
+  // Early returns (always AFTER all hooks)
+  if (loading) return <p>Loading...</p>;
+
+  // Signed out: no sidebar, only the signup page
+  if (!user) {
+    return (
+      <Routes>
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="*" element={<Navigate to="/signup" replace />} />
+      </Routes>
+    );
+  }
+
+  // Signed in: sidebar and pages
   return (
     <div className="layout">
       <aside className={sidebarOpen ? "sidebar open" : "sidebar"}>
@@ -54,13 +63,14 @@ function Frontpage() {
         <h1>{activeItem?.label ?? "Home"}</h1>
         <Routes>
           <Route path="/" element={<Navigate to="/plans" replace />} />
+          <Route path="/signup" element={<Navigate to="/plans" replace />} />
           <Route path="/plans" element={<Placeholder name="Final Plan Sheets" />} />
           <Route path="/brainstorms" element={<Placeholder name="Brainstorms" />} />
           <Route path="/chats" element={<Placeholder name="Chats" />} />
           <Route path="/calendar" element={<Placeholder name="Calendar" />} />
           <Route path="/account" element={<Placeholder name="Account" />} />
           <Route path="/settings" element={<Placeholder name="Settings" />} />
-        </Routes>      
+        </Routes>
       </main>
     </div>
   );
