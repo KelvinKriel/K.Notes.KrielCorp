@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
+import "../SignUp/signup.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
@@ -18,7 +19,10 @@ function Frontpage() {
   const location = useLocation();
 
   // TEMPORARY: replace with useAuth() once authContext exists
-  const user = { email: "test@example.com" };
+  const user = {
+    username: SignUp.newUserName,
+    email: SignUp.newUserEmail,
+  };
   const signOut = async () => {};
 
   // State
@@ -26,13 +30,13 @@ function Frontpage() {
 
   // Derived values
   const activeItem = NAV_ITEMS.find((i) => location.pathname.startsWith(i.path));
-  const displayName = user?.user_metadata?.name ?? user?.email;
+  const displayName = user.username || user.email;
 
   // Handlers
   const toggleSidebar = () => setSidebarOpen((open) => !open);
   const handleSignOut = async () => {
     await signOut();
-    navigate("/login");
+    navigate("/signup");
   };
 
   return (
