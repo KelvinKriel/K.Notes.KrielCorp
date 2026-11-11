@@ -1,0 +1,134 @@
+.signup-page {
+  display: grid;
+  min-height: 100vh;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 75% 0%, rgb(33 63 89 / 42%), transparent 48%),
+    radial-gradient(ellipse at 15% 100%, rgb(104 64 31 / 14%), transparent 42%),
+    #071321;
+  color: #f4eee6;
+}
+
+.signup-card {
+  width: min(100%, 460px);
+  padding: clamp(1.75rem, 6vw, 3rem);
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(150deg, #10263c, #091827 72%) padding-box,
+    linear-gradient(
+      135deg,
+      #f0c58a 0%,
+      #b8793e 28%,
+      #68401f 58%,
+      #f0c58a 82%,
+      #9c6030 100%
+    ) border-box;
+  box-shadow:
+    0 24px 70px rgb(0 0 0 / 42%),
+    0 0 24px rgb(184 121 62 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+
+.signup-eyebrow {
+  margin-bottom: 0.8rem;
+  color: #f0c58a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.signup-card h1 {
+  margin: 0;
+  color: #fff3e4;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.signup-subtitle {
+  margin: 0.85rem 0 2rem;
+  color: #b8c2cd;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.signup-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.signup-field {
+  display: grid;
+  gap: 0.5rem;
+  color: #e4d3bf;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.signup-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #68401f;
+  border-radius: 8px;
+  outline: none;
+  background: rgb(4 13 23 / 62%);
+  color: #f4eee6;
+  font: inherit;
+  font-weight: 400;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.signup-field input::placeholder {
+  color: #8492a1;
+}
+
+.signup-field input:hover {
+  border-color: #b8793e;
+}
+
+.signup-field input:focus {
+  border-color: #f0c58a;
+  background: #091827;
+  box-shadow: 0 0 0 3px rgb(184 121 62 / 20%);
+}
+
+.signup-form button {
+  min-height: 50px;
+  margin-top: 0.45rem;
+  border: 1px solid #f0c58a;
+  border-radius: 8px;
+  background:
+    linear-gradient(110deg, #8c5428 0%, #d29a5e 48%, #9c6030 100%);
+  color: #091827;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    0 5px 18px rgb(184 121 62 / 18%);
+  transition:
+    filter 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.signup-form button:hover,
+.signup-form button:focus-visible {
+  filter: brightness(1.12);
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    0 0 20px rgb(184 121 62 / 35%);
+}
+
+.signup-form button:active {
+  transform: translateY(1px);
+}

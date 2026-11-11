@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { id: "settings",    label: "Settings",    path: "/settings" },
 ];
 const Placeholder = ({ name }) => <p>{name} page coming soon</p>;
+
 function Frontpage() {
   // Hook results
   const navigate = useNavigate();
@@ -48,11 +49,11 @@ function Frontpage() {
         <button onClick={toggleSidebar}>☰</button>
         <h1>{activeItem?.label ?? "Home"}</h1>
         <Routes>
-          <Route path="/" element={<Navigate to="/brainstorms" replace />} />
+          <Route path="/" element={<Navigate to="/plans" replace />} />
+          <Route path="/plans" element={<Placeholder name="Final Plan Sheets" />} />
           <Route path="/brainstorms" element={<Placeholder name="Brainstorms" />} />
           <Route path="/chats" element={<Placeholder name="Chats" />} />
           <Route path="/calendar" element={<Placeholder name="Calendar" />} />
-          <Route path="/plans" element={<Placeholder name="Final Plan Sheets" />} />
           <Route path="/account" element={<Placeholder name="Account" />} />
           <Route path="/settings" element={<Placeholder name="Settings" />} />
         </Routes>      
