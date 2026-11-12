@@ -6,7 +6,7 @@ import Plans from "../Plans/plans.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
-  { id: "plans",       label: "Final Plan Sheets", path: "/Plans" },
+  { id: "plans",       label: "Final Plan Sheets", path: "/plans" },
   { id: "brainstorms", label: "Brainstorms", path: "/brainstorms" },
   { id: "chats",       label: "Chats",       path: "/chats" },
   { id: "notes",       label: "Notes",       path: "/notes" },
@@ -74,7 +74,7 @@ function Frontpage() {
         <Routes>
           <Route path="/" element={<Navigate to="/plans" replace />} />
           <Route path="/signup" element={<Navigate to="/plans" replace />} />
-          <Route path="/Plans" element={<plans />} />
+          <Route path="/plans" element={<Plans />} />
           <Route path="/brainstorms" element={<Placeholder name="Brainstorms" />} />
           <Route path="/chats" element={<Placeholder name="Chats" />} />
           <Route path="/notes" element={<Placeholder name="Notes" />} />

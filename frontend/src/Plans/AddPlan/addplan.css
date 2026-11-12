@@ -1,0 +1,201 @@
+.add-plan-dialog {
+  width: min(720px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(88vh, 900px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(150deg, #10263c, #091827 72%) padding-box,
+    linear-gradient(
+      135deg,
+      #f0c58a,
+      #b8793e 28%,
+      #68401f 58%,
+      #f0c58a 82%,
+      #9c6030
+    ) border-box;
+  color: #f4eee6;
+  box-shadow:
+    0 24px 80px rgb(0 0 0 / 55%),
+    0 0 28px rgb(184 121 62 / 15%);
+}
+
+.add-plan-dialog::backdrop {
+  background: rgb(2 8 15 / 78%);
+  backdrop-filter: blur(5px);
+}
+
+.add-plan-window {
+  display: flex;
+  max-height: min(88vh, 900px);
+  flex-direction: column;
+}
+
+.add-plan-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.6rem 1.1rem;
+  border-bottom: 1px solid rgb(184 121 62 / 30%);
+}
+
+.add-plan-eyebrow {
+  margin: 0 0 0.4rem;
+  color: #f0c58a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.add-plan-header h2 {
+  margin: 0;
+  color: #fff3e4;
+  font-size: 1.55rem;
+}
+
+.add-plan-header p:last-child {
+  margin: 0.45rem 0 0;
+  color: #b8c2cd;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.add-plan-close {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #68401f;
+  border-radius: 8px;
+  background: rgb(4 13 23 / 62%);
+  color: #f0c58a;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.add-plan-close:hover,
+.add-plan-close:focus-visible {
+  border-color: #f0c58a;
+  outline: none;
+  box-shadow: 0 0 12px rgb(184 121 62 / 18%);
+}
+
+.add-plan-form {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.add-plan-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.35rem 1.6rem;
+  overflow-y: auto;
+}
+
+.add-plan-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.45rem;
+  color: #e4d3bf;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.add-plan-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.add-plan-field input,
+.add-plan-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #68401f;
+  border-radius: 8px;
+  outline: none;
+  background: rgb(4 13 23 / 62%);
+  color: #f4eee6;
+  font: inherit;
+  font-weight: 400;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.add-plan-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.add-plan-field input::placeholder,
+.add-plan-field textarea::placeholder {
+  color: #8492a1;
+}
+
+.add-plan-field input:focus,
+.add-plan-field textarea:focus {
+  border-color: #f0c58a;
+  box-shadow: 0 0 0 3px rgb(184 121 62 / 20%);
+}
+
+.add-plan-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.6rem 1.35rem;
+  border-top: 1px solid rgb(184 121 62 / 30%);
+}
+
+.add-plan-cancel {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #9c6030;
+  border-radius: 8px;
+  background: transparent;
+  color: #f0c58a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-plan-cancel:hover,
+.add-plan-cancel:focus-visible {
+  border-color: #f0c58a;
+  outline: none;
+  box-shadow: 0 0 12px rgb(184 121 62 / 18%);
+}
+
+@media (max-width: 560px) {
+  .add-plan-dialog {
+    width: calc(100vw - 1rem);
+    max-height: 94vh;
+  }
+
+  .add-plan-window {
+    max-height: 94vh;
+  }
+
+  .add-plan-header {
+    padding: 1.15rem 1rem 0.9rem;
+  }
+
+  .add-plan-fields {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+
+  .add-plan-field:has(textarea) {
+    grid-column: auto;
+  }
+
+  .add-plan-actions {
+    padding: 0.9rem 1rem 1rem;
+  }
+}
