@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { NavLink, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../Auth/authContext";
+import { useAuth } from "../Auth/useAuth.js";
 import SignUp from "../SignUp/signup.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
+  { id: "plans",       label: "Final Plan Sheets", path: "/plans" },
   { id: "brainstorms", label: "Brainstorms", path: "/brainstorms" },
   { id: "chats",       label: "Chats",       path: "/chats" },
   { id: "calendar",    label: "Calendar",    path: "/calendar" },
-  { id: "plans",       label: "Final Plan Sheets", path: "/plans" },
   { id: "account",     label: "Account",     path: "/account" },
   { id: "settings",    label: "Settings",    path: "/settings" },
 ];
@@ -22,6 +22,7 @@ function Frontpage() {
 
   // State
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [authError, setAuthError] = useState("");
 
   // Derived values
   const activeItem = NAV_ITEMS.find((i) => location.pathname.startsWith(i.path));
@@ -30,8 +31,13 @@ function Frontpage() {
   // Handlers
   const toggleSidebar = () => setSidebarOpen((open) => !open);
   const handleSignOut = async () => {
-    await signOut();
-    navigate("/signup");
+    setAuthError("");
+    try {
+      await signOut();
+      navigate("/signup");
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Could not sign out. Please try again.");
+    }
   };
 
   // Early returns (always AFTER all hooks)
@@ -60,6 +66,7 @@ function Frontpage() {
 
       <main>
         <button onClick={toggleSidebar}>☰</button>
+        {authError && <p role="alert">{authError}</p>}
         <h1>{activeItem?.label ?? "Home"}</h1>
         <Routes>
           <Route path="/" element={<Navigate to="/plans" replace />} />

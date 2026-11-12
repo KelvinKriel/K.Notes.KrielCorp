@@ -161,4 +161,36 @@ body {
   .sidebar button {
     margin-top: 0.5rem;
   }
+  
+}
+.sidebar {
+  overflow: hidden;
+  transition:
+    flex-basis 250ms ease,
+    padding 250ms ease,
+    opacity 200ms ease;
+}
+
+/* Closed state: shrink to nothing */
+.sidebar:not(.open) {
+  flex-basis: 0;
+  width: 0;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-width: 0;
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phone layout (stacked): collapse the height instead */
+@media (max-width: 420px) {
+  .sidebar:not(.open) {
+    width: auto;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 0;
+  }
 }
