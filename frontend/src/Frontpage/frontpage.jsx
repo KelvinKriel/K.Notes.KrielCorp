@@ -77,9 +77,11 @@ function Frontpage() {
           <Route path="/" element={<Navigate to="/plans" replace />} />
           <Route path="/signup" element={<Navigate to="/plans" replace />} />
           <Route path="/plans" element={<Plans />} />
-          <Route path="/brainstorms" element={<Brainstorms />} />
+          <Route path="/brainstorms" element={<Placeholder name="Brainstorms" />} />
+          <Route path="/brainstorms/:planId" element={<Brainstorms />} />
+          <Route path="/notes" element={<Placeholder name="Notes" />} />
+          <Route path="/notes/:planId" element={<Notes />} />
           <Route path="/chats" element={<Placeholder name="Chats" />} />
-          <Route path="/notes" element={<Notes />} />
           <Route path="/calendar" element={<Placeholder name="Calendar" />} />
           <Route path="/teams" element={<Placeholder name="Teams" />} />
           <Route path="/account" element={<Placeholder name="Account" />} />
