@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { usePlans } from "../Plans/usePlans.js";
 import AddPlan from "./AddPlan/addplan.jsx";
 import "./plans.css";
 
@@ -10,8 +12,8 @@ const PLAN_FIELDS = [
   { id: "company", label: "Company", placeholder: "Enter the company or organization" },
   { id: "objective", label: "Objective", placeholder: "What do you want to achieve?", multiline: true },
   { id: "timeLimit", label: "Time Limit", type: "date" },
-  { id: "brainstorm", label: "Brainstorm", placeholder: "Capture ideas and possibilities"},
-  { id: "notes", label: "Notes", "Notes Title: ", {planName}},
+  { id: "brainstorm", label: "Brainstorm", placeholder: "Defaults to brainstorm plan name", preifx: "Brainstorm Title: ", link: "brainstorm" },
+  { id: "notes", label: "Notes", placeholder: "Defaults to the plan name", preifx: "Notes Title: ", link: "notes" },
   { id: "finalPlan", label: "Final Plan", placeholder: "Write the final plan here", multiline: true },
 ];
 
@@ -32,6 +34,13 @@ function Plans() {
   const [isAddPlanOpen, setIsAddPlanOpen] = useState(false);
 
   const handleAddPlan = (values) => {
+    const planName = values.planName?.trim() || "Untitled Plan";
+    const filled = {
+      ...values,
+      planName,
+      notes: values.notes?.trim() || planName,
+      brainstorm: values.brainstorm?.trim() || planName,
+    };
     setPlans((currentPlans) => [
       { id: `${Date.now()}-${currentPlans.length}`, values },
       ...currentPlans,
@@ -41,8 +50,8 @@ function Plans() {
 
   const normalizedSearch = searchTerm.trim().toLowerCase();
   const visiblePlans = plans.filter((plan) =>
-    PLAN_FIELDS.some(({ id, label }) =>
-      `${label} ${plan.values[id]}`.toLowerCase().includes(normalizedSearch)
+    PLAN_FIELDS.some(({ id }) =>
+      String(plan.values[id] || "").toLowerCase().includes(normalizedSearch)
     )
   );
 
@@ -78,15 +87,27 @@ function Plans() {
         {visiblePlans.map((plan) => (
           <article className="plan-card" key={plan.id}>
             <dl className="plan-details">
-              {PLAN_FIELDS.map(({ id, label, type }) => (
-                <div className="plan-detail" key={id}>
-                  <dt>{label}</dt>
-                  <dd>{formatFieldValue({ type }, plan.values[id])}</dd>
-                </div>
-              ))}
+              {PLAN_FIELDS.map((field) => {
+                const value = plan.values[field.id];
+                return (
+                  <div className="plan-detail" key={field.id}>
+                    <dt>{field.label}</dt>
+                    <dd>
+                      {field.link ? (
+                        <Link className="plan-link" to={`/${field.link}/${plan.id}`}>
+                          {field.preifx}{formatFieldValue(field, value)}
+                        </Link>
+                      ) : (
+                        formatFieldValue(field, value)
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </article>
-        ))}
+        ))}         
+                
         {visiblePlans.length === 0 && (
           <p className="plans-empty">
             {plans.length === 0

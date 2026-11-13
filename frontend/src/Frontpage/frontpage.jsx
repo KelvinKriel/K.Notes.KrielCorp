@@ -3,6 +3,8 @@ import { NavLink, Routes, Route, Navigate, useNavigate, useLocation } from "reac
 import { useAuth } from "../Auth/useAuth.js";
 import SignUp from "../SignUp/signup.jsx";
 import Plans from "../Plans/plans.jsx";
+import Notes from "../Notes/notes.jsx";
+import Brainstorms from "../Brainstorms/brainstorms.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
@@ -75,9 +77,9 @@ function Frontpage() {
           <Route path="/" element={<Navigate to="/plans" replace />} />
           <Route path="/signup" element={<Navigate to="/plans" replace />} />
           <Route path="/plans" element={<Plans />} />
-          <Route path="/brainstorms" element={<Placeholder name="Brainstorms" />} />
+          <Route path="/brainstorms" element={<Brainstorms />} />
           <Route path="/chats" element={<Placeholder name="Chats" />} />
-          <Route path="/notes" element={<Placeholder name="Notes" />} />
+          <Route path="/notes" element={<Notes />} />
           <Route path="/calendar" element={<Placeholder name="Calendar" />} />
           <Route path="/teams" element={<Placeholder name="Teams" />} />
           <Route path="/account" element={<Placeholder name="Account" />} />
