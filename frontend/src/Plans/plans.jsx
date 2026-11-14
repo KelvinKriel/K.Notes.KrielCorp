@@ -12,7 +12,7 @@ const PLAN_FIELDS = [
   { id: "company", label: "Company", placeholder: "Enter the company or organization" },
   { id: "objective", label: "Objective", placeholder: "What do you want to achieve?", multiline: true },
   { id: "timeLimit", label: "Time Limit", type: "datetime-local" },
-  { id: "brainstorm", label: "Brainstorm", placeholder: "Defaults to brainstorm plan name", prefix: "Brainstorm Title: ", link: "brainstorm" },
+  { id: "brainstorm", label: "Brainstorm", placeholder: "Defaults to brainstorm plan name", prefix: "Brainstorm Title: ", link: "brainstorms" },
   { id: "notes", label: "Notes", placeholder: "Defaults to the plan name", prefix: "Notes Title: ", link: "notes" },
   { id: "finalPlan", label: "Final Plan", placeholder: "Write the final plan here", multiline: true },
 ];
@@ -29,7 +29,7 @@ function formatFieldValue(field, value) {
 }
 
 function Plans() {
-  const { plans, setPlans } = usePlans();
+  const { plans, loading, error, addPlan, updatePlan, deletePlan } = usePlans();
   const [searchTerm, setSearchTerm] = useState("");
   const [isAddPlanOpen, setIsAddPlanOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(null);
@@ -37,7 +37,7 @@ function Plans() {
     setIsAddPlanOpen(false);
     setIsEditing(null);
   };
-  const handleAddPlan = (values) => {
+  const handleAddPlan = async (values) => {
     const planName = values.planName?.trim() || "Untitled Plan";
     const filled = {
       ...values,
@@ -46,11 +46,9 @@ function Plans() {
       brainstorm: values.brainstorm?.trim() || planName,
     };
     if (isEditing) {
-      setPlans((current) =>
-        current.map((p) =>
-          p.id === isEditing.id ? { ...p, values: { ...p.value, ...filled} }: p)
-      );
-    } else { setPlans((current) => [{ id: crypto.randomUUID(), values: filled}, ...current]);
+      await updatePlan(isEditing.id, filled);
+    } else {
+      await addPlan(filled);
     }
     closeForm();
   };
@@ -59,10 +57,12 @@ function Plans() {
     setIsEditing(plan);
     setIsAddPlanOpen(true);
   };
+
   const handleDeletePlan = (plan) => {
-    if (!window.confirm(`Delete "${plan.values.planName}"? This cant be undone.`)) return;
-    setPlans((current) => current.filter((p) => p.id !== plan.id));
-    };
+    if (!window.confirm(`Delete "${plan.values.planName}"? This can't be undone.`)) return;
+    deletePlan(plan.id);
+  };
+
   const normalizedSearch = searchTerm.trim().toLowerCase();
   const visiblePlans = plans.filter((plan) =>
     PLAN_FIELDS.some(({ id }) =>
@@ -99,6 +99,8 @@ function Plans() {
       </label>
 
       <div className="plans-list">
+        {loading && <p>Loading plans...</p>}
+        {error && <p role="alert">{error}</p>}
         {visiblePlans.map((plan) => (
           <article className="plan-sheet" key={plan.id}>
             <header className="plan-sheet-header">
@@ -145,7 +147,7 @@ function Plans() {
           fields={PLAN_FIELDS}
           initialValue={isEditing?.values}
           onAdd={handleAddPlan}
-          onClose={() => setIsAddPlanOpen(false)}
+          onClose={closeForm}
         />
       )}
     </section>

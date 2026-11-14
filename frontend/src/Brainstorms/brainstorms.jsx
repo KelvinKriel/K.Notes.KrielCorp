@@ -25,7 +25,7 @@ const colorFor = (node, nodes) =>
 export default function Brainstorm() {
   // ---- all hooks first ----
   const { planId } = useParams();
-  const { plans, updatePlanValue } = usePlans();
+  const { plans, loading, updatePlanValue } = usePlans();
   const plan = plans.find((p) => p.id === planId);
 
   const [view, setView] = useState({ x: 400, y: 300, scale: 1 });
@@ -40,6 +40,7 @@ export default function Brainstorm() {
     if (rect) setView((v) => ({ ...v, x: rect.width / 2, y: rect.height / 2 }));
   }, [plan?.id]);
   // ---- early return only after the hooks ----
+  if (loading) return <p>Loading...</p>;
   if (!plan) {
     return <p>Plan not found. <Link to="/plans">Go back to plans</Link></p>;
   }

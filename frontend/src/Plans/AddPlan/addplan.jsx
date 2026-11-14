@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import "./addplan.css";
 
-function AddPlan({ fields, onAdd, onClose }) {
+function AddPlan({ fields, initialValue, onAdd, onClose }) {
   const dialogRef = useRef(null);
+  const isEditing = Boolean(initialValue);
   const [values, setValues] = useState(() =>
-    Object.fromEntries(fields.map(({ id }) => [id, ""]))
+    Object.fromEntries(fields.map(({ id }) => [id, initialValue?.[id] ?? ""]))
   );
 
   useEffect(() => {
@@ -34,7 +35,7 @@ function AddPlan({ fields, onAdd, onClose }) {
       <div className="add-plan-window">
         <header className="add-plan-header">
           <div>
-            <p className="add-plan-eyebrow">New plan</p>
+            <p className="add-plan-eyebrow">{isEditing ? "Edit plan" : "New plan"}</p>
             <h2 id="add-plan-title">Plan details</h2>
             <p>Fill in the sections you need, then save your plan.</p>
           </div>
@@ -78,7 +79,7 @@ function AddPlan({ fields, onAdd, onClose }) {
               Cancel
             </button>
             <button className="add-plan-submit" type="submit">
-              Save plan
+              {isEditing ? "Save changes" : "Save plan"}
             </button>
           </footer>
         </form>
