@@ -11,9 +11,9 @@ const PLAN_FIELDS = [
   { id: "subject", label: "Subject", placeholder: "What is this plan about?" },
   { id: "company", label: "Company", placeholder: "Enter the company or organization" },
   { id: "objective", label: "Objective", placeholder: "What do you want to achieve?", multiline: true },
-  { id: "timeLimit", label: "Time Limit", type: "date" },
-  { id: "brainstorm", label: "Brainstorm", placeholder: "Defaults to brainstorm plan name", preifx: "Brainstorm Title: ", link: "brainstorm" },
-  { id: "notes", label: "Notes", placeholder: "Defaults to the plan name", preifx: "Notes Title: ", link: "notes" },
+  { id: "timeLimit", label: "Time Limit", type: "datetime-local" },
+  { id: "brainstorm", label: "Brainstorm", placeholder: "Defaults to brainstorm plan name", prefix: "Brainstorm Title: ", link: "brainstorm" },
+  { id: "notes", label: "Notes", placeholder: "Defaults to the plan name", prefix: "Notes Title: ", link: "notes" },
   { id: "finalPlan", label: "Final Plan", placeholder: "Write the final plan here", multiline: true },
 ];
 
@@ -29,10 +29,14 @@ function formatFieldValue(field, value) {
 }
 
 function Plans() {
-  const [plans, setPlans] = useState([]);
+  const { plans, setPlans } = usePlans();
   const [searchTerm, setSearchTerm] = useState("");
   const [isAddPlanOpen, setIsAddPlanOpen] = useState(false);
-
+  const [isEditing, setIsEditing] = useState(null);
+  const closeForm = () => {
+    setIsAddPlanOpen(false);
+    setIsEditing(null);
+  };
   const handleAddPlan = (values) => {
     const planName = values.planName?.trim() || "Untitled Plan";
     const filled = {
@@ -41,13 +45,24 @@ function Plans() {
       notes: values.notes?.trim() || planName,
       brainstorm: values.brainstorm?.trim() || planName,
     };
-    setPlans((currentPlans) => [
-      { id: `${Date.now()}-${currentPlans.length}`, values },
-      ...currentPlans,
-    ]);
-    setIsAddPlanOpen(false);
+    if (isEditing) {
+      setPlans((current) =>
+        current.map((p) =>
+          p.id === isEditing.id ? { ...p, values: { ...p.value, ...filled} }: p)
+      );
+    } else { setPlans((current) => [{ id: crypto.randomUUID(), values: filled}, ...current]);
+    }
+    closeForm();
   };
-
+  
+  const handleEditPlan = (plan) => {
+    setIsEditing(plan);
+    setIsAddPlanOpen(true);
+  };
+  const handleDeletePlan = (plan) => {
+    if (!window.confirm(`Delete "${plan.values.planName}"? This cant be undone.`)) return;
+    setPlans((current) => current.filter((p) => p.id !== plan.id));
+    };
   const normalizedSearch = searchTerm.trim().toLowerCase();
   const visiblePlans = plans.filter((plan) =>
     PLAN_FIELDS.some(({ id }) =>
@@ -85,17 +100,25 @@ function Plans() {
 
       <div className="plans-list">
         {visiblePlans.map((plan) => (
-          <article className="plan-card" key={plan.id}>
-            <dl className="plan-details">
+          <article className="plan-sheet" key={plan.id}>
+            <header className="plan-sheet-header">
+              <div>
+                <p className="plan-sheet-kicker">K-Notes · Final Plan Sheet</p>
+                <h2>{plan.values.planName || "Untitled Plan"}</h2>
+              </div>
+              <button type="button" className="plan-sheet-number" onClick={() => handleDeletePlan(plan)}>DELETE</button>
+              <button type="button" className="plan-sheet-number" onClick={() => handleEditPlan(plan)}>EDIT</button>
+            </header>
+            <dl className="plan-sheet-details">
               {PLAN_FIELDS.map((field) => {
                 const value = plan.values[field.id];
-                return (
-                  <div className="plan-detail" key={field.id}>
+                return (                  
+                  <div className={`plan-sheet-field${field.multiline ? " plan-sheet-field-wide" : ""}`} key={field.id}>
                     <dt>{field.label}</dt>
                     <dd>
                       {field.link ? (
                         <Link className="plan-link" to={`/${field.link}/${plan.id}`}>
-                          {field.preifx}{formatFieldValue(field, value)}
+                          {field.prefix}{formatFieldValue(field, value)}
                         </Link>
                       ) : (
                         formatFieldValue(field, value)
@@ -120,6 +143,7 @@ function Plans() {
       {isAddPlanOpen && (
         <AddPlan
           fields={PLAN_FIELDS}
+          initialValue={isEditing?.values}
           onAdd={handleAddPlan}
           onClose={() => setIsAddPlanOpen(false)}
         />
