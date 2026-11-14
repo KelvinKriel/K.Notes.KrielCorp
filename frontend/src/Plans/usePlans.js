@@ -34,7 +34,7 @@ export function usePlans() {
   }, [user?.id]);
 
   const applyLocal = (id, patch) => {
-    const plan = plansRef.current.find((p) => (p.id === id ? { ...p, values } : p));
+    const plan = plansRef.current.find((p) => p.id === id);
     if (!plan) return null;
     const values = { ...plan.values, ...patch };
     plansRef.current = plansRef.current.map((p) => (p.id === id? { ...p, values } : p));
@@ -43,9 +43,15 @@ export function usePlans() {
   };
 
   const save = async (id, values) => {
-    const { error } = await supabase.from(TABLE).update({ data: values }).eq("id", id);
+    const { data, error } = await supabase
+      .from(TABLE)
+      .update({ data: values })
+      .eq("id", id)
+      .select("id");
     if (error) setError(error.message);
-  };
+    else if (data.length === 0)
+      setError("Could not save: The database blocked this change.");
+    };
 
   const addPlan = async (values) => {
     const { data, error } = await supabase
@@ -68,17 +74,24 @@ export function usePlans() {
   const updatePlanValue = (id, fieldId, value) => {
     const values = applyLocal(id, { [fieldId]: value });
     if (!values) return;
-    clearTimeOut(timers.current[id]);
+    clearTimeout(timers.current[id]);
     timers.current[id] = setTimeout(() => save(id, values), 600);
   };
 
   const deletePlan = async (id) => {
-    const { error } = await supabase.from(TABLE).delete().eq("id", id);
+    const { data, error } = await supabase 
+      .from(TABLE)
+      .delete()
+      .eq("id", id)
+      .select("id");
     if (error) { setError(error.message); return; }
-    plansRef.current = plansRef.current.filter((p) => p.id !== id);
+    if (data.length === 0) {
+      setError("Could not delete: The database blocked this change.")
+      return;
+    }
+    plansRef.current = plansRef.current.filter((P) => P.id !== id);
+    setPlans(plansRef.current);
   };
 
   return { plans, loading, error, addPlan, updatePlan, updatePlanValue, deletePlan };
-  
-
 }

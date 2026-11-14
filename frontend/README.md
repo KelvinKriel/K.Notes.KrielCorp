@@ -18,3 +18,12 @@ I am still learning coding, espicially JavaScript for React and how to connect e
 
     6. Account and settings is pretty self explanatory. 
     
+    7. Things to work on: 
+    Brainstorm zoom is faulty.
+    Brainstorm page alone works not except if you go through Final plan sheet link. Brainstorm page should show active brainstorm and option to select from which plan. 
+
+    8. new branches doesnt change brainstorm title. 
+
+    9. blocks should have delete and edit and add on a right click motion
+
+    10. color fades hould be reversed, main idea should be brightest. 
