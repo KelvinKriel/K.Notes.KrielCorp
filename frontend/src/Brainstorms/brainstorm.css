@@ -1,8 +1,10 @@
 .brainstorm-page {
   display: flex;
+  width: 100%;
   min-height: min(78vh, 900px);
   flex-direction: column;
   gap: 1rem;
+  padding: 0.5rem 0 1rem;
   color: #f4eee6;
 }
 
@@ -123,18 +125,14 @@
 
 .world {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   transform-origin: 0 0;
   will-change: transform;
 }
 
 .lines {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
+  inset: 0;
   overflow: visible;
   pointer-events: none;
 }
@@ -158,8 +156,8 @@
 }
 
 .bubble:active {
-  cursor: grabbing;
   z-index: 1;
+  cursor: grabbing;
 }
 
 .bubble input {
@@ -222,6 +220,103 @@
   background: #542a2a;
 }
 
+.node-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 150px;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid #b8793e;
+  border-radius: 10px;
+  background: #0b1b2d;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
+}
+
+.node-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4eee6;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.node-menu button:hover,
+.node-menu button:focus-visible {
+  background: rgb(184 121 62 / 22%);
+  color: #fff3e4;
+  outline: none;
+}
+
+.node-menu .danger {
+  color: #ffb4a8;
+}
+
+.node-menu .danger:hover,
+.node-menu .danger:focus-visible {
+  background: #542a2a;
+}
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 55%);
+}
+
+.confirm-box {
+  width: min(360px, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 1px solid #b8793e;
+  border-radius: 12px;
+  background: #0b1b2d;
+  color: #f4eee6;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 55%);
+}
+
+.confirm-box p {
+  margin: 0 0 1rem;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.confirm-actions button {
+  padding: 0.55rem 1rem;
+  border: 1px solid #b8793e;
+  border-radius: 8px;
+  background: transparent;
+  color: #f0c58a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.confirm-actions .danger {
+  border-color: #ffb4a8;
+  color: #ffb4a8;
+}
+
+.confirm-actions button:hover,
+.confirm-actions button:focus-visible {
+  background: rgb(184 121 62 / 22%);
+  outline: none;
+}
+
+.confirm-actions .danger:hover,
+.confirm-actions .danger:focus-visible {
+  background: #542a2a;
+}
+
 .brainstorm-page > p {
   padding: 1rem;
   border: 1px solid rgb(184 121 62 / 42%);
@@ -261,39 +356,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-
-.node-menu {
-  position: fixed;
-  z-index: 50;
-  min-width: 150px;
-  margin: 0;
-  padding: 0.35rem;
-  list-style: none;
-  border: 1px solid #b8793e;
-  border-radius: 10px;
-  background: #0b1b2d;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
-}
-
-.node-menu button {
-  display: block;
-  width: 100%;
-  padding: 0.55rem 0.8rem;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #f4eee6;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.node-menu button:hover,
-.node-menu button:focus-visible {
-  background: rgb(184 121 62 / 22%);
-  color: #fff3e4;
-  outline: none;
-}
-
-.node-menu .danger { color: #ffb4a8; }
-.node-menu .danger:hover { background: #542a2a; }

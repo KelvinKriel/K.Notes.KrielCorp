@@ -27,7 +27,7 @@ function buildColors(nodes) {
 /* ------------------------------------------------------------------ */
 export default function Brainstorm() {
   const { planId } = useParams();
-  const { plans, loading, updatePlanValue } = usePlans();
+  const { plans, loading, error, updatePlanValue } = usePlans();
   const plan = plans.find((p) => p.id === planId);
 
   if (loading) return <p>Loading...</p>;
@@ -36,13 +36,13 @@ export default function Brainstorm() {
   }
 
   // key makes the map start fresh for each plan
-  return <BrainstormMap key={plan.id} plan={plan} updatePlanValue={updatePlanValue} />;
+  return <BrainstormMap key={plan.id} plan={plan} updatePlanValue={updatePlanValue} error={error} />;
 }
 
 /* ------------------------------------------------------------------ */
 /* Inner component: the actual mind map                                */
 /* ------------------------------------------------------------------ */
-function BrainstormMap({ plan, updatePlanValue }) {
+function BrainstormMap({ plan, updatePlanValue, error }) {
   // The map's own copy of the nodes: dragging updates this, not the database
   const [nodes, setNodes] = useState(
     () =>
@@ -51,9 +51,10 @@ function BrainstormMap({ plan, updatePlanValue }) {
       ]
   );
   const nodesRef = useRef(nodes);   // always the newest list, usable inside event handlers
-
   const [view, setView] = useState({ x: 400, y: 300, scale: 1 });
   const [menu, setMenu] = useState(null);   // { nodeId, x, y } or null
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [confirmBox, setConfirmBox] = useState(null);   // { message, onYes } or null
 
   const mapRef = useRef(null);
   const dragId = useRef(null);
@@ -148,8 +149,8 @@ function BrainstormMap({ plan, updatePlanValue }) {
     ]);
   };
 
-  const removeNode = (node) => {
-    if (!node.parentId && !window.confirm("Delete this brainstorm and everything in it?")) return;
+  // removes a circle and everything branching from it
+  const deleteTree = (node) => {
     const current = nodesRef.current;
     const doomed = new Set([node.id]);
     let grew = true;
@@ -163,6 +164,28 @@ function BrainstormMap({ plan, updatePlanValue }) {
       });
     }
     persist(current.filter((n) => !doomed.has(n.id)));
+  };
+
+  const removeNode = (node) => {
+    if (!node.parentId) {
+      // main idea: ask first, using our own dialog (window.confirm gets blocked)
+      setConfirmBox({
+        message: "Delete this Node and everything branched from it?",
+        onYes: () => deleteTree(node),
+      });
+      return;
+    }
+    deleteTree(node);   // branches delete straight away
+  };
+
+  const clearMap = () => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      setTimeout(() => setConfirmClear(false), 3000);
+      return;
+    }
+    setConfirmClear(false);
+    persist([]);
   };
 
   const editNode = (node) => {
@@ -216,7 +239,7 @@ function BrainstormMap({ plan, updatePlanValue }) {
   return (
     <section className="brainstorm-page">
       <Link to="/plans">← Back to Plans</Link>
-
+      {error && <p role="alert">{error}</p>}
       <div className="brainstorm-bar">
         <label>
           <span>Brainstorm Title: </span>
@@ -226,6 +249,7 @@ function BrainstormMap({ plan, updatePlanValue }) {
           />
         </label>
         <button type="button" onClick={addRoot}>New brainstorm</button>
+        <button type="button" onClick={clearMap}>{confirmClear ? "Click again to confirm" : "Delete Brainstorm"}</button>
       </div>
 
       <div
@@ -272,8 +296,6 @@ function BrainstormMap({ plan, updatePlanValue }) {
                 ref={(el) => { inputRefs.current[n.id] = el; }}
                 placeholder="Idea..."
               />
-              <button type="button" onPointerDown={stop} onClick={() => addChild(n)}>+</button>
-              <button type="button" className="del" onPointerDown={stop} onClick={() => removeNode(n)}>×</button>
             </div>
           ))}
         </div>
@@ -293,6 +315,27 @@ function BrainstormMap({ plan, updatePlanValue }) {
           <li><button type="button" role="menuitem" onClick={() => addChild(menuNode)}>Add</button></li>
           <li><button type="button" role="menuitem" className="danger" onClick={() => removeNode(menuNode)}>Delete</button></li>
         </ul>
+      )}
+
+      {confirmBox && (
+        <div className="confirm-backdrop" onClick={() => setConfirmBox(null)}>
+          <div className="confirm-box" role="alertdialog" onClick={(e) => e.stopPropagation()}>
+            <p>{confirmBox.message}</p>
+            <div className="confirm-actions">
+              <button type="button" onClick={() => setConfirmBox(null)}>Cancel</button>
+              <button
+                type="button"
+                className="danger"
+                onClick={() => {
+                  confirmBox.onYes();
+                  setConfirmBox(null);
+                }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );

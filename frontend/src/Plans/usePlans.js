@@ -48,6 +48,7 @@ export function usePlans() {
       .update({ data: values })
       .eq("id", id)
       .select("id");
+    console.log("Save results:", {data, error});
     if (error) setError(error.message);
     else if (data.length === 0)
       setError("Could not save: The database blocked this change.");
