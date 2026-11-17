@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { supabase } from "../supabaseClient.js";
-import "./brainstorm.css";
+import { usePlans } from "../../Plans/usePlans.js";
+import "./brainstormList.css";
 
 // The details shown for each plan on this page
 const LIST_FIELDS = [

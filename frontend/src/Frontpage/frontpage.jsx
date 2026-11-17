@@ -5,11 +5,12 @@ import SignUp from "../SignUp/signup.jsx";
 import Plans from "../Plans/plans.jsx";
 import Notes from "../Notes/notes.jsx";
 import Brainstorms from "../Brainstorms/brainstorms.jsx";
+import BrainstormList from "../Brainstorms/BrainstormList/brainstormList.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
   { id: "plans",       label: "Final Plan Sheets", path: "/plans" },
-  { id: "brainstorms", label: "Brainstorms", path: "/brainstorms" },
+  { id: "brainstorms", label: "Brainstorms", path: "/brainstormList" },
   { id: "chats",       label: "Chats",       path: "/chats" },
   { id: "notes",       label: "Notes",       path: "/notes" },
   { id: "calendar",    label: "Calendar",    path: "/calendar" },
@@ -60,7 +61,7 @@ function Frontpage() {
 
   // Signed in: sidebar and pages
   return (
-    <div className="layout">
+    <div className={sidebarOpen ? "layout" : "layout sidebar-collapsed"}>
       <aside className={sidebarOpen ? "sidebar open" : "sidebar"}>
         <p>{displayName}</p>
         {NAV_ITEMS.map((item) => (
@@ -77,7 +78,7 @@ function Frontpage() {
           <Route path="/" element={<Navigate to="/plans" replace />} />
           <Route path="/signup" element={<Navigate to="/plans" replace />} />
           <Route path="/plans" element={<Plans />} />
-          <Route path="/brainstorms" element={<Placeholder name="Brainstorms" />} />
+          <Route path="/brainstormList" element={<BrainstormList />} />
           <Route path="/brainstorms/:planId" element={<Brainstorms />} />
           <Route path="/notes" element={<Placeholder name="Notes" />} />
           <Route path="/notes/:planId" element={<Notes />} />

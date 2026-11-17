@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { usePlans } from "../Plans/usePlans.js";
+import { useBrainstorm } from "./useBrainstorm.js";
 import "./brainstorm.css";
 
 const HUES = [20, 210, 140, 280, 350, 180];
@@ -27,30 +27,34 @@ function buildColors(nodes) {
 /* ------------------------------------------------------------------ */
 export default function Brainstorm() {
   const { planId } = useParams();
-  const { plans, loading, error, updatePlanValue } = usePlans();
-  const plan = plans.find((p) => p.id === planId);
+  const { brainstorm, loading, error, saveBrainstorm } = useBrainstorm(planId);
 
   if (loading) return <p>Loading...</p>;
-  if (!plan) {
-    return <p>Plan not found. <Link to="/plans">Go back to plans</Link></p>;
-  }
 
-  // key makes the map start fresh for each plan
-  return <BrainstormMap key={plan.id} plan={plan} updatePlanValue={updatePlanValue} error={error} />;
+  return (
+    <BrainstormMap
+      key={planId}
+      brainstorm={brainstorm}
+      saveBrainstorm={saveBrainstorm}
+      error={error}
+    />
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* Inner component: the actual mind map                                */
 /* ------------------------------------------------------------------ */
-function BrainstormMap({ plan, updatePlanValue, error }) {
+function BrainstormMap({ brainstorm, saveBrainstorm, error }) {
   // The map's own copy of the nodes: dragging updates this, not the database
   const [nodes, setNodes] = useState(
     () =>
-      plan.values.brainstormNodes ?? [
-        { id: "root", parentId: null, text: plan.values.brainstorm ?? "", x: 0, y: 0, hue: HUES[0] },
+      brainstorm?.nodes ?? [
+        { id: "root", parentId: null, text: "", x: 0, y: 0, hue: HUES[0] },
       ]
   );
+  const [title, setTitle] = useState(brainstorm?.title ?? "");
   const nodesRef = useRef(nodes);   // always the newest list, usable inside event handlers
+  const titleRef = useRef(title);
   const [view, setView] = useState({ x: 400, y: 300, scale: 1 });
   const [menu, setMenu] = useState(null);   // { nodeId, x, y } or null
   const [confirmClear, setConfirmClear] = useState(false);
@@ -119,7 +123,13 @@ function BrainstormMap({ plan, updatePlanValue, error }) {
   const persist = (next) => {
     nodesRef.current = next;
     setNodes(next);
-    updatePlanValue(plan.id, "brainstormNodes", next);
+    saveBrainstorm(titleRef.current, next);
+  };
+
+  const updateTitle = (nextTitle) => {
+    titleRef.current = nextTitle;
+    setTitle(nextTitle);
+    saveBrainstorm(nextTitle, nodesRef.current);
   };
 
   const addChild = (parent) => {
@@ -229,7 +239,7 @@ function BrainstormMap({ plan, updatePlanValue, error }) {
   // save once, when the mouse is released
   const endDrag = () => {
     if (dragId.current) {
-      updatePlanValue(plan.id, "brainstormNodes", nodesRef.current);
+      saveBrainstorm(titleRef.current, nodesRef.current);
       dragId.current = null;
     }
   };
@@ -244,8 +254,8 @@ function BrainstormMap({ plan, updatePlanValue, error }) {
         <label>
           <span>Brainstorm Title: </span>
           <input
-            value={plan.values.brainstorm ?? ""}
-            onChange={(e) => updatePlanValue(plan.id, "brainstorm", e.target.value)}
+            value={title}
+            onChange={(e) => updateTitle(e.target.value)}
           />
         </label>
         <button type="button" onClick={addRoot}>New brainstorm</button>
