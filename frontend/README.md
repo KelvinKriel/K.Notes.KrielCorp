@@ -16,4 +16,3 @@ I am still learning coding, espicially JavaScript for React and how to connect e
     Brainstorm zoom is faulty.
     Brainstorm page alone works not except if you go through Final plan sheet link. Brainstorm page should show active brainstorm and option to select from which plan. 
 
-
