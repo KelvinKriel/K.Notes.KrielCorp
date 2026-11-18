@@ -3,23 +3,40 @@ import { supabase } from "../supabaseClient.js";
 import { useAuth } from "../Auth/useAuth.js";
 
 const TABLE = "Chat_Messages";
-const COLUMNS = "id, team_id, sender_id, sender_name, text, created_at";
+const COLUMNS = "id, team_id, receiver_id, sender_id, sender_name, text, created_at";
 
-export function useChat(teamId) {
+export function useChat(selected) {
   const { user } = useAuth();
   const [messages, setMessages] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const type = selected?.type;
+  const targetId = selected?.id;
+
   useEffect(() => {
-    if (!user || !teamId) return;
+    setMessages([]);
+    setError("");
+    if (!user || !type || !targetId) {
+      setLoading(false);
+      return;
+    }
     let active = true;
+    setLoading(true);
 
     // 1. load the latest messages
-    supabase
-      .from(TABLE)
-      .select(COLUMNS)
-      .eq("team_id", teamId)
+    let query = supabase.from(TABLE).select(COLUMNS);
+    if (type === "team") {
+      query = query.eq("team_id", targetId);
+    } else {
+      query = query
+        .is("team_id", null)
+        .or(
+          `and(sender_id.eq.${user.id},receiver_id.eq.${targetId}),` +
+          `and(sender_id.eq.${targetId},receiver_id.eq.${user.id})`
+        );
+    }
+    query
       .order("created_at", { ascending: true })
       .limit(200)
       .then(({ data, error }) => {
@@ -27,7 +44,6 @@ export function useChat(teamId) {
         if (error) {
           setError(error.message);
         } else {
-          // keep anything that arrived live while this was loading
           setMessages((current) => {
             const ids = new Set(data.map((m) => m.id));
             return [...data, ...current.filter((m) => !ids.has(m.id))];
@@ -38,14 +54,22 @@ export function useChat(teamId) {
 
     // 2. listen for new and deleted messages
     const channel = supabase
-      .channel(`chat-${teamId}`)
+      .channel(`chat-${type}-${targetId}`)
       .on(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: TABLE, filter: `team_id=eq.${teamId}` },
-        (payload) =>
+        {
+          event: "INSERT",
+          schema: "public",
+          table: TABLE,
+          filter: type === "team" ? `team_id=eq.${targetId}` : `receiver_id=eq.${user.id}`,
+        },
+        (payload) => {
+          const m = payload.new;
+          if (type === "direct" && m.sender_id !== targetId) return;
           setMessages((current) =>
-            current.some((m) => m.id === payload.new.id) ? current : [...current, payload.new]
-          )
+            current.some((x) => x.id === m.id) ? current : [...current, m]
+          );
+        }
       )
       .on(
         "postgres_changes",
@@ -58,15 +82,18 @@ export function useChat(teamId) {
       active = false;
       supabase.removeChannel(channel);
     };
-  }, [teamId, user?.id]);
+  }, [type, targetId, user?.id]);
 
   const sendMessage = async (text) => {
     const clean = text.trim();
-    if (!clean) return false;
+    if (!clean || !type) return false;
     setError("");
+    const row = type === "team"
+      ? { team_id: targetId, text: clean }
+      : { receiver_id: targetId, text: clean };
     const { data, error } = await supabase
       .from(TABLE)
-      .insert({ team_id: teamId, text: clean })
+      .insert(row)
       .select(COLUMNS)
       .single();
     if (error) { setError(error.message); return false; }

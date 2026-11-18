@@ -1,0 +1,1 @@
+const COLUMNS = "id, name, email, company, invite_code";

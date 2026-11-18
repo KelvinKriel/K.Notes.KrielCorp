@@ -76,7 +76,18 @@ export function useTeams() {
     await reload();
     return true;
   };
-
+    // The owner invites someone using the invite code from their Account page
+  const addMemberByCode = async (teamId, code) => {
+    setError("");
+    const { error } = await supabase.rpc("add_team_member_by_code", {
+      p_team_id: teamId,
+      p_code: code,
+    });
+    if (error) { setError(error.message); return false; }
+    await reload();
+    return true;
+  };
+  
   // The owner removes someone
   const removeMember = async (memberId) => {
     setError("");
@@ -101,6 +112,6 @@ export function useTeams() {
   return {
     teams, loading, error,
     createTeam, renameTeam, deleteTeam,
-    addMember, removeMember, leaveTeam,
+    addMember, addMemberByCode, removeMember, leaveTeam,
   };
 }
