@@ -12,7 +12,10 @@ export function useBrainstorm(planId) {
   const timer = useRef(null);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || !planId) {
+      setLoading(false);
+      return;
+    }
     let active = true;
     supabase
       .from(TABLE)

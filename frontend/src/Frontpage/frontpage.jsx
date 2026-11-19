@@ -4,6 +4,7 @@ import { useAuth } from "../Auth/useAuth.js";
 import SignUp from "../SignUp/signup.jsx";
 import Plans from "../Plans/plans.jsx";
 import Notes from "../Notes/notes.jsx";
+import NotesList from "../Notes/NotesList.jsx"
 import Brainstorms from "../Brainstorms/brainstorms.jsx";
 import BrainstormList from "../Brainstorms/BrainstormList/brainstormList.jsx";
 import Chats from "../Chats/chats.jsx";
@@ -81,7 +82,7 @@ function Frontpage() {
           <Route path="/plans" element={<Plans />} />
           <Route path="/brainstormList" element={<BrainstormList />} />
           <Route path="/brainstorms/:planId" element={<Brainstorms />} />
-          <Route path="/notes" element={<Placeholder name="Notes" />} />
+          <Route path="/notes" element={<NotesList />} />
           <Route path="/notes/:planId" element={<Notes />} />
           <Route path="/chats" element={<Chats />} />
           <Route path="/calendar" element={<Placeholder name="Calendar" />} />
