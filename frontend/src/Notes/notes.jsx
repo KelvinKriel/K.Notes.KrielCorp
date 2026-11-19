@@ -42,6 +42,10 @@ function NotesEditor({ initialTitle, initialPages, onSave, error }) {
     change(title, next);
     setPageIndex(next.length - 1);   // jump to the new page
   };
+  const deletePage = () => {
+    if (!window.confirm(`Delete "${pages.values.initialPages}"? This can't be undone.`)) return;
+    deletePage(pages.id);
+  };
 
   return (
     <section className="notes-page">
@@ -53,7 +57,6 @@ function NotesEditor({ initialTitle, initialPages, onSave, error }) {
           <span>Notes Title: </span>
           <input value={title} onChange={(e) => change(e.target.value, pages)} />
         </label>
-
         <div className="notes-pager">
           <button
             type="button"
@@ -82,6 +85,9 @@ function NotesEditor({ initialTitle, initialPages, onSave, error }) {
         onChange={(e) => editPage(e.target.value)}
         placeholder="Write notes here..."
       />
+      <div className="save-section">
+        <button type="button" onClick={() => save(onSave)}>Save</button>
+      </div>
     </section>
   );
 }

@@ -62,3 +62,14 @@
 }
 
 .notes-draft:focus { border-color: #f0c58a; box-shadow: 0 0 0 3px rgb(184 121 62 / 20%); }
+
+.save-section button{
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid #b8793e;
+  border-radius: 8px;
+  background: transparent;
+  color: #f0c58a;
+  font: inherit;
+  cursor: pointer;
+}
