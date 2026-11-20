@@ -6,6 +6,11 @@ I am still learning coding, espicially JavaScript for React and how to connect e
 
     NOTES FOR MYSELF:
 
-    5. Calender...well its a damn calender, maybe connect it to google so they can get notified on their phones aswell.
-
     6. Account and settings is pretty self explanatory. 
+
+    7. calendar needs to be fixed and linked to teams. 
+
+    8. Calendar `doesnt save team events (most likely due to no team)
+
+    9. Calendar states you need to join team even if you select my calendar 
+    
