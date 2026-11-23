@@ -9,6 +9,7 @@ import Brainstorms from "../Brainstorms/brainstorms.jsx";
 import BrainstormList from "../Brainstorms/BrainstormList/brainstormList.jsx";
 import Chats from "../Chats/chats.jsx";
 import Calendar from "../Calender/calendar.jsx";
+import Teams from "../Teams/teams.jsx";
 import "./frontpage.css";
 
 const NAV_ITEMS = [
@@ -87,7 +88,7 @@ function Frontpage() {
           <Route path="/notes/:planId" element={<Notes />} />
           <Route path="/chats" element={<Chats />} />
           <Route path="/calendar" element={<Calendar />} />
-          <Route path="/teams" element={<Placeholder name="Teams" />} />
+          <Route path="/teams" element={<Teams />} />
           <Route path="/account" element={<Placeholder name="Account" />} />
           <Route path="/settings" element={<Placeholder name="Settings" />} />
         </Routes>

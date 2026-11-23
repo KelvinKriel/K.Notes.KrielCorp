@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../supabaseClient.js";
 import { useAuth } from "../Auth/useAuth.js";
-import "../Brainstorms/brainstorm.css";
+import "./notes.css";
 
 // The details shown for each plan on this page
 const LIST_FIELDS = [
@@ -55,8 +55,8 @@ export default function NotesList() {
   );
 
   return (
-    <section className="brainstorm-list-page">
-      <label className="brainstorm-search-label">
+    <section className="notes-list-page">
+      <label className="notes-search-label">
         <span>Search notes</span>
         <input
           type="search"
@@ -69,12 +69,12 @@ export default function NotesList() {
       {loading && <p>Loading plans...</p>}
       {error && <p role="alert">{error}</p>}
 
-      <div className="brainstorm-list">
+      <div className="notes-list">
         {visibleItems.map((item) => (
-          <Link key={item.id} className="brainstorm-card" to={`/notes/${item.id}`}>
+          <Link key={item.id} className="notes-card" to={`/notes/${item.id}`}>
             <dl>
               {LIST_FIELDS.map(({ id, label }) => (
-                <div className="brainstorm-card-field" key={id}>
+                <div className="notes-card-field" key={id}>
                   <dt>{label}</dt>
                   <dd>{item[id] || "Not provided"}</dd>
                 </div>
