@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../Auth/useAuth.js";
-import SignUp from "../SignUp/signup.jsx";
+import SignInp from "../SignUp/SignIn/SignIn.jsx";
 import Plans from "../Plans/plans.jsx";
 import Notes from "../Notes/notes.jsx";
 import NotesList from "../Notes/NotesList.jsx"
@@ -27,6 +27,7 @@ const Placeholder = ({ name }) => <p>{name} page coming soon</p>;
 
 function Frontpage() {
   // Hook results
+  const { shownIcon } = Account();
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading, signOut } = useAuth();
@@ -45,7 +46,7 @@ function Frontpage() {
     setAuthError("");
     try {
       await signOut();
-      navigate("/signup");
+      navigate("/signin");
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : "Could not sign out. Please try again.");
     }
@@ -58,8 +59,8 @@ function Frontpage() {
   if (!user) {
     return (
       <Routes>
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="*" element={<Navigate to="/signup" replace />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="*" element={<Navigate to="/signin" replace />} />
       </Routes>
     );
   }
@@ -68,6 +69,9 @@ function Frontpage() {
   return (
     <div className={sidebarOpen ? "layout" : "layout sidebar-collapsed"}>
       <aside className={sidebarOpen ? "sidebar open" : "sidebar"}>
+        <div className="logo-placeholder">
+          <img src={shownIcon} alt="" className="logo-img" />
+        </div>
         <p>{displayName}</p>
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.id} to={item.path}>{item.label}</NavLink>
@@ -81,7 +85,7 @@ function Frontpage() {
         <h1>{activeItem?.label ?? "Home"}</h1>
         <Routes>
           <Route path="/" element={<Navigate to="/plans" replace />} />
-          <Route path="/signup" element={<Navigate to="/plans" replace />} />
+          <Route path="/signin" element={<Navigate to="/plans" replace />} />
           <Route path="/plans" element={<Plans />} />
           <Route path="/brainstormList" element={<BrainstormList />} />
           <Route path="/brainstorms/:planId" element={<Brainstorms />} />

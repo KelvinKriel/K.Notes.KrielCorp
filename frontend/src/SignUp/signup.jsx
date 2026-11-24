@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Navigate } from "react-router-dom";
+import { useNavigate, Navigate, Link } from "react-router-dom";
 import { useAuth } from "../Auth/useAuth.js";
 import "./signup.css";
 
@@ -24,7 +24,7 @@ export default function SignUpPage() {
     try {
       const data = await signUp(email, password, name);
       if (data.session) {
-        navigate("/brainstorms");
+        navigate("/plans");
       } else {
         setMessage("Check your email for a confirmation link to finish creating your account.");
       }
@@ -84,6 +84,7 @@ export default function SignUpPage() {
           <button type="submit" disabled={submitting}>
             {submitting ? "Creating..." : "Create account"}
           </button>
+          <Link to="/signin">Already have an account? Sign in</Link>
         </form>
       </section>
     </main>

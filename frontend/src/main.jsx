@@ -3,18 +3,39 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './index.css'
 import { AuthProvider } from './Auth/authContext.jsx'
+import { useAuth } from './Auth/useAuth.js'
 import Frontpage from './Frontpage/frontpage.jsx'
 import SignUp from './SignUp/signup.jsx'
+import { SignInPage } from './SignUp/SignIn/SignIn.jsx'
+
+export function AppRoutes() {
+  const { user, loading } = useAuth()
+
+  if (loading) return <p>Loading...</p>
+
+  return (
+    <Routes>
+      <Route
+        path="/signup"
+        element={user ? <Navigate to="/plans" replace /> : <SignUp />}
+      />
+      <Route
+        path="/signin"
+        element={user ? <Navigate to="/plans" replace /> : <SignInPage />}
+      />
+      <Route
+        path="/*"
+        element={user ? <Frontpage /> : <Navigate to="/signup" replace />}
+      />
+    </Routes>
+  )
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
-          <Route path="/" element={<Navigate to="/signup" replace />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/*" element={<Frontpage />} />
-        </Routes>
+        <AppRoutes />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
