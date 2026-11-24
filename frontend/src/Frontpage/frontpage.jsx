@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { NavLink, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../Auth/useAuth.js";
-import SignInp from "../SignUp/SignIn/SignIn.jsx";
+import { useAccount } from "../Account/useAccount.js";
+import SignIn from "../SignUp/SignIn/SignIn.jsx";
 import Plans from "../Plans/plans.jsx";
 import Notes from "../Notes/notes.jsx";
 import NotesList from "../Notes/NotesList.jsx"
@@ -24,10 +25,8 @@ const NAV_ITEMS = [
   { id: "settings",    label: "Settings",    path: "/settings" },
 ];
 const Placeholder = ({ name }) => <p>{name} page coming soon</p>;
-
 function Frontpage() {
-  // Hook results
-  const { shownIcon } = Account();
+  const { account } = useAccount();
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading, signOut } = useAuth();
@@ -39,6 +38,7 @@ function Frontpage() {
   // Derived values
   const activeItem = NAV_ITEMS.find((i) => location.pathname.startsWith(i.path));
   const displayName = user?.user_metadata?.name ?? user?.email;
+  const avatarInitial = (account?.name || displayName || "?")[0].toUpperCase();
 
   // Handlers
   const toggleSidebar = () => setSidebarOpen((open) => !open);
@@ -70,7 +70,9 @@ function Frontpage() {
     <div className={sidebarOpen ? "layout" : "layout sidebar-collapsed"}>
       <aside className={sidebarOpen ? "sidebar open" : "sidebar"}>
         <div className="logo-placeholder">
-          <img src={shownIcon} alt="" className="logo-img" />
+          {account?.icon
+            ? <img src={account.icon} alt={`${account.name || "Account"} icon`} className="logo-img" />
+            : <span aria-hidden="true">{avatarInitial}</span>}
         </div>
         <p>{displayName}</p>
         {NAV_ITEMS.map((item) => (

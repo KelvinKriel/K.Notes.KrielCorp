@@ -114,7 +114,8 @@
 }
 
 .add-plan-field input,
-.add-plan-field textarea {
+.add-plan-field textarea,
+.add-plan-field select {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -129,6 +130,21 @@
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
+.add-plan-field select {
+  cursor: pointer;
+}
+
+.add-plan-field select:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.add-plan-field small {
+  color: #b8c2cd;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
 .add-plan-field textarea {
   min-height: 90px;
   resize: vertical;
@@ -140,7 +156,8 @@
 }
 
 .add-plan-field input:focus,
-.add-plan-field textarea:focus {
+.add-plan-field textarea:focus,
+.add-plan-field select:focus {
   border-color: #f0c58a;
   box-shadow: 0 0 0 3px rgb(184 121 62 / 20%);
 }
