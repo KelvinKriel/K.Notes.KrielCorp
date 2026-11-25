@@ -70,7 +70,7 @@ function AccountEditor({ account, error, saveAccount, uploadIcon, regenerateInvi
       setTimeout(() => setSaved(false), 2000);
     }
   };
-
+  
   const handleCopy = async () => {
     await navigator.clipboard.writeText(account.invite_code);
     setCopied(true);
