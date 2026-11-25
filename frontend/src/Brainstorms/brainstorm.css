@@ -160,26 +160,47 @@
   cursor: grabbing;
 }
 
-.bubble input {
-  width: 150px;
-  min-width: 0;
-  min-height: 38px;
+/* the text box that grows with its text */
+.bubble-text {
+  display: inline-grid;     /* the box shrinks to fit its content */
+  min-width: 120px;         /* the size of an empty node */
+  max-width: 260px;         /* past this width, the text wraps and the box grows taller */
+}
+
+/* a hidden copy of the text sits in the same cell and decides the size */
+.bubble-text::after,
+.bubble-text textarea {
+  grid-area: 1 / 1;
   padding: 0.45rem 0.6rem;
-  border: 1px solid rgb(240 197 138 / 34%);
+  border: 1px solid transparent;
+  font: inherit;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;  /* very long words wrap too */
+}
+
+.bubble-text::after {
+  content: attr(data-value) " ";
+  visibility: hidden;
+}
+
+.bubble-text textarea {
+  width: 100%;
+  min-width: 0;
+  resize: none;
+  overflow: hidden;         /* no scrollbar: the box just grows */
+  border-color: rgb(240 197 138 / 34%);
   border-radius: 7px;
   outline: none;
   background: rgb(4 13 23 / 82%);
   color: #fff3e4;
-  font: inherit;
   touch-action: auto;
   user-select: text;
 }
 
-.bubble input::placeholder {
-  color: #b8c2cd;
-}
+.bubble-text textarea::placeholder { color: #b8c2cd; }
 
-.bubble input:focus {
+.bubble-text textarea:focus {
   border-color: #f0c58a;
   box-shadow: 0 0 0 2px rgb(240 197 138 / 20%);
 }

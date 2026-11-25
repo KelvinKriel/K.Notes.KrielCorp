@@ -299,13 +299,23 @@ function BrainstormMap({ brainstorm, saveBrainstorm, error }) {
               onPointerDown={(e) => { if (e.button === 0) dragId.current = n.id; }}
               onContextMenu={(e) => openMenu(e, n)}
             >
-              <input
-                value={n.text}
-                onChange={(e) => persist(patchNode(n.id, { text: e.target.value }))}
-                onPointerDown={stop}
-                ref={(el) => { inputRefs.current[n.id] = el; }}
-                placeholder="Idea..."
-              />
+              <div className="bubble-text" data-value={n.text}>
+                <textarea
+                  rows={1}
+                  value={n.text}
+                  onChange={(e) => persist(patchNode(n.id, { text: e.target.value }))}
+                  onPointerDown={stop}
+                  onKeyDown={(e) => {
+                    // Enter finishes typing, Shift+Enter starts a new line
+                    if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    e.currentTarget.blur();
+                    }
+                  }}
+                  ref={(el) => { inputRefs.current[n.id] = el; }}
+                  placeholder="Idea..."
+                />
+              </div>
             </div>
           ))}
         </div>
