@@ -5,7 +5,7 @@ const supabaseKey = import.meta.env.VITE_SUPABASE_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
   throw new Error(
-    "Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_KEY in frontend/.env.local, then restart Vite.",
+    "Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_KEY in .env.local, then restart Vite.",
   );
 }
 

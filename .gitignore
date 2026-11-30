@@ -29,3 +29,21 @@ Thumbs.db
 
 .supabase/
 .env/
+
+# Vite & ESLint caches
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Test coverage & temporary files
+coverage/
+*.tmp
+*.bak
+
+# Local SQLite databases (if used in Python backend)
+*.sqlite3
+*.db
+
+# Local SSL certificates (if testing HTTPS locally)
+*.pem
+*.key
