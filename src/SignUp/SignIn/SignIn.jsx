@@ -63,6 +63,7 @@ export function SignInPage() {
             {submitting ? "Signing in..." : "Sign in"}
           </button>
           <Link to="/signup">Need an account? Sign up</Link>
+          <Link to="/forgot-password">Forgot your password?</Link>
         </form>
       </section>
     </main>

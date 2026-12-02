@@ -78,8 +78,41 @@ export function AuthProvider({ children }) {
     }
   };
 
+  // Sends a 6-digit code to the user's email (needs {{ .Token }} in the Reset Password template)
+  const sendResetCode = async (email) => {
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      if (error) throw error;
+    } catch (error) {
+      console.error("[auth] Sending the reset code failed:", error);
+      throw error;
+    }
+  };
+
+  // Checks the code, sets the new password, then signs out so they sign in again
+  const resetPassword = async (email, code, newPassword) => {
+    try {
+      const { error: otpError } = await supabase.auth.verifyOtp({
+        email,
+        token: code,
+        type: "recovery",
+      });
+      if (otpError) throw otpError;
+
+      const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+      if (updateError) throw updateError;
+
+      await supabase.auth.signOut();
+    } catch (error) {
+      console.error("[auth] Password reset failed:", error);
+      throw error;
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, signUp, signIn, signOut }}>
+    <AuthContext.Provider
+      value={{ user, loading, signUp, signIn, signOut, sendResetCode, resetPassword }}
+    >
       {children}
     </AuthContext.Provider>
   );

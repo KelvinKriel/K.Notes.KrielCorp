@@ -7,6 +7,7 @@ import { useAuth } from './Auth/useAuth.js'
 import Frontpage from './Frontpage/frontpage.jsx'
 import SignUp from './SignUp/signup.jsx'
 import { SignInPage } from './SignUp/SignIn/SignIn.jsx'
+import { ForgotPasswordPage } from './SignUp/SignIn/ForgotPasswordPage.jsx'
 
 export function AppRoutes() {
   const { user, loading } = useAuth()
@@ -19,6 +20,7 @@ export function AppRoutes() {
         path="/signup"
         element={user ? <Navigate to="/plans" replace /> : <SignUp />}
       />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route
         path="/signin"
         element={user ? <Navigate to="/plans" replace /> : <SignInPage />}
